@@ -1,0 +1,230 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RESUME IQ | AI Resume Builder</title>
+
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+    <h2>RESUME <span>IQ</span></h2>
+</header>
+
+<div class="container">
+
+    <div class="heading">
+        <h1>Build Your Professional Resume</h1>
+        <p>Create an ATS-friendly resume with AI.</p>
+    </div>
+
+    <div class="steps">
+        <div class="step active" id="step1">1. Your Details</div>
+        <div class="step" id="step2">2. Templates</div>
+        <div class="step" id="step3">3. Preview</div>
+        <div class="step" id="step4">4. Download</div>
+    </div>
+
+    <!-- STEP 1 -->
+
+    <section class="card page active" id="page1">
+
+        <h2>Your Details</h2>
+        <p class="subtitle">Enter your information to build your resume.</p>
+
+        <div class="form-grid">
+
+            <div class="field">
+                <label>Full Name *</label>
+                <input type="text" id="name" placeholder="Your full name">
+            </div>
+
+            <div class="field">
+                <label>Email Address *</label>
+                <input type="email" id="email" placeholder="example@email.com">
+            </div>
+
+            <div class="field">
+                <label>Phone Number *</label>
+                <input type="tel" id="phone" placeholder="+92 300 1234567">
+            </div>
+
+            <div class="field">
+                <label>City *</label>
+                <input type="text" id="city" placeholder="Your city">
+            </div>
+
+            <div class="field">
+                <label>LinkedIn URL</label>
+                <input type="url" id="linkedin" placeholder="LinkedIn profile">
+            </div>
+
+            <div class="field">
+                <label>Portfolio / GitHub</label>
+                <input type="url" id="portfolio" placeholder="Portfolio link">
+            </div>
+
+            <div class="field full">
+                <label>Target Job Role *</label>
+                <input type="text" id="role" placeholder="e.g. Python Developer">
+            </div>
+
+            <div class="field full">
+                <label>Education *</label>
+                <textarea id="education" placeholder="Degree, institution, graduation year..."></textarea>
+            </div>
+
+            <div class="field full">
+                <label>Work Experience</label>
+                <textarea id="experience" placeholder="Job title, company, dates and responsibilities..."></textarea>
+            </div>
+
+            <div class="field full">
+                <label>Skills</label>
+                <textarea id="skills" placeholder="Python, HTML, CSS..."></textarea>
+            </div>
+
+            <div class="field full">
+                <label>Projects</label>
+                <textarea id="projects" placeholder="Project name and describe what you built..."></textarea>
+            </div>
+
+            <div class="field full">
+                <label>Achievements</label>
+                <textarea id="achievements" placeholder="Your achievements..."></textarea>
+            </div>
+
+            <div class="field full">
+                <label>Languages</label>
+                <input type="text" id="languages" placeholder="English, Urdu...">
+            </div>
+
+        </div>
+
+        <div class="buttons">
+            <span></span>
+            <button class="primary" onclick="nextStep(2)">Continue →</button>
+        </div>
+
+    </section>
+
+    <!-- STEP 2 -->
+
+    <section class="card page" id="page2">
+
+        <h2>Choose Your Template</h2>
+        <p class="subtitle">Choose from three different ATS-friendly designs.</p>
+
+        <div class="template-grid">
+
+            <div class="template selected"
+                 onclick="selectTemplate(this, 'Modern')">
+
+                <div class="template-paper modern-paper">
+                    <div class="paper-title"></div>
+                    <div class="paper-line"></div>
+                    <div class="paper-heading"></div>
+                    <div class="paper-line"></div>
+                    <div class="paper-line"></div>
+                    <div class="paper-heading"></div>
+                    <div class="paper-line"></div>
+                    <div class="paper-line"></div>
+                </div>
+
+                <h3>Modern</h3>
+                <p>Teal accents and clean contemporary layout.</p>
+            </div>
+
+            <div class="template"
+                 onclick="selectTemplate(this, 'Professional')">
+
+                <div class="template-paper professional-paper">
+                    <div class="paper-title"></div>
+                    <div class="paper-line"></div>
+                    <div class="paper-heading"></div>
+                    <div class="paper-line"></div>
+                    <div class="paper-line"></div>
+                    <div class="paper-heading"></div>
+                    <div class="paper-line"></div>
+                    <div class="paper-line"></div>
+                </div>
+
+                <h3>Professional</h3>
+                <p>Navy corporate header and structured sections.</p>
+            </div>
+
+            <div class="template"
+                 onclick="selectTemplate(this, 'Minimal')">
+
+                <div class="template-paper minimal-paper">
+                    <div class="paper-title"></div>
+                    <div class="paper-line"></div>
+                    <div class="paper-heading"></div>
+                    <div class="paper-line"></div>
+                    <div class="paper-line"></div>
+                    <div class="paper-heading"></div>
+                    <div class="paper-line"></div>
+                    <div class="paper-line"></div>
+                </div>
+
+                <h3>Minimal</h3>
+                <p>Elegant traditional black-and-white layout.</p>
+            </div>
+
+        </div>
+
+        <div class="buttons">
+            <button class="secondary" onclick="nextStep(1)">← Back</button>
+            <button class="primary" onclick="generateResume()">Generate Resume →</button>
+        </div>
+
+    </section>
+
+    <!-- STEP 3 -->
+
+    <section class="card page" id="page3">
+
+        <h2>Resume Preview</h2>
+        <p class="subtitle">Review your AI-generated professional resume.</p>
+
+        <div class="preview" id="resumePreview">
+            Your generated resume will appear here.
+        </div>
+
+        <div class="buttons">
+            <button class="secondary" onclick="nextStep(2)">← Back</button>
+            <button class="primary" onclick="nextStep(4)">Continue →</button>
+        </div>
+
+    </section>
+
+    <!-- STEP 4 -->
+
+    <section class="card page" id="page4">
+
+        <h2>Download Your Resume</h2>
+        <p class="subtitle">Your professional resume is ready.</p>
+
+        <div class="preview">
+            <h3>Resume Complete!</h3>
+            <p>Your professional resume is ready to download.</p>
+        </div>
+
+        <div class="buttons">
+            <button class="secondary" onclick="nextStep(3)">← Back</button>
+            <button class="primary" onclick="downloadResume()">Download PDF ↓</button>
+        </div>
+
+    </section>
+
+</div>
+
+<script src="scripts.js"></script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</body>
+</html>
